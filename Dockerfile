@@ -1,4 +1,3 @@
-# Etapa 1: Compilação do servidor Rust
 FROM rust:1.85-slim-bookworm AS builder
 WORKDIR /app
 
@@ -8,10 +7,10 @@ COPY Cargo.toml Cargo.lock* ./
 COPY shared ./shared
 COPY server ./server
 COPY desktop ./desktop
+COPY cli ./cli
 
 RUN cargo build --release --bin server
 
-# Etapa 2: Imagem final enxuta para rodar na nuvem
 FROM debian:bookworm-slim
 WORKDIR /app
 
